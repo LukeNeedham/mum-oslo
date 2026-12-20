@@ -1,8 +1,18 @@
 # The data of README.md: CI renders it in the standard layout for websites (docs/readme.md in LukeNeedham/ci-workflows). Written by hand, only what is
-# specific to the site; never edit README.md. The text below is a placeholder: replace it, and keep it accurate.
+# specific to the site; never edit README.md.
 
-name: mum-oslo
-tagline: 'TODO: one line saying what the site is.'
+name: Confident Mum
+tagline: A playful picture book of basic Norwegian, for a family trip to Oslo.
 
 description: |
-  TODO: what the site is and who it is for. A paragraph or two.
+  A keepsake storybook for Mum. Nobody in the family speaks Norwegian except Mum, who marches into every travel snag
+  and solves it with a few confident words. Eight pages, each with three lines of rhyme, one standout Norwegian phrase,
+  its English meaning and a tap-to-play pronunciation. There is also a printable edition where each page carries a QR
+  code that plays the same audio.
+
+developer:
+  notes: |
+    Pages are plain data in `src/domain/provider/StoryProvider.ts`. The illustrations in `public/assets/page-XX.png` are
+    placeholders until the real art is dropped in under the same names (the brief for each is in `docs/illustration-prompts.md`), and
+    the pre-recorded phrases go in `public/audio/page-XX.mp3` (scripts in `docs/audio-script.md`); until a file exists, the browser's own
+    Norwegian voice reads the phrase. Audio never starts by itself on the book pages.
