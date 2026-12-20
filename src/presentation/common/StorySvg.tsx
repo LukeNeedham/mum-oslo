@@ -25,8 +25,8 @@ export function StorySvg({ page, mode, qr }: Props) {
     [
       ...page.lines.map((text, index) => ({
         text,
-        maxChars: 40,
-        size: 48,
+        maxChars: 50,
+        size: 45,
         gapBefore: index === 0 ? 0 : 10,
       })),
       { text: page.norwegian, maxChars: 27, size: 62, gapBefore: 36 },
@@ -34,9 +34,9 @@ export function StorySvg({ page, mode, qr }: Props) {
     ],
     band.y + 78,
   )
-  const narration = rows.slice(0, 3).flat()
-  const norwegian = rows[3]
-  const english = rows[4]
+  const narration = rows.slice(0, page.lines.length).flat()
+  const norwegian = rows[page.lines.length]
+  const english = rows[page.lines.length + 1]
   const bandHeight = bottom - band.y - 18
 
   return (
@@ -105,6 +105,25 @@ export function StorySvg({ page, mode, qr }: Props) {
           </text>
         ))}
       </g>
+      {page.sign ? (
+        <text
+          x={page.sign.x}
+          y={page.sign.y}
+          textAnchor="middle"
+          fill="#ffffff"
+          stroke="#1b3a2a"
+          strokeWidth="10"
+          strokeLinejoin="round"
+          style={{
+            fontFamily: 'Arial, Helvetica, sans-serif',
+            fontSize: page.sign.size,
+            fontWeight: 700,
+            paintOrder: 'stroke',
+          }}
+        >
+          {page.sign.text}
+        </text>
+      ) : null}
       {mode === 'web' ? <SpeakerIcon /> : qr ? <QrCode modules={qr} /> : null}
     </svg>
   )

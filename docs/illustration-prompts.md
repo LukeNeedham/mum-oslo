@@ -4,36 +4,38 @@ One PNG per page, 1200x1500, saved as `public/assets/page-XX.png` (the placehold
 
 ## Shared style and cast
 
-Style: warm children's picture-book illustration, gouache and soft pencil, rich but gentle colour, edge to edge, portrait 4:5 (1200x1500). Recurring cast, keep identical on every page: Mum (mid-50s, short silver-brown hair, red scarf, round glasses, calm confident smile), Dad (tall, bearded, green anorak, always slightly flustered), two grown sons (the older in a navy hoodie with a backpack, the younger in a yellow rain jacket), all in a Scandinavian travel setting. IMPORTANT: leave the top 45% of the image as a quiet, low-detail zone (ceiling, sky, windows) for text, and keep the bottom-right corner uncluttered. No text, letters, signs with readable words, page numbers, speaker icons, logos or QR codes anywhere in the picture.
+Style: warm children's picture-book illustration, gouache and soft pencil, rich but gentle colour, edge to edge, portrait 4:5 (1200x1500). Recurring cast, keep identical on every page: Mum (mid-50s, short silver-brown hair, red scarf, round glasses, calm confident smile, always the calmest person in the picture), Dad (tall, bearded, green anorak, always slightly flustered; he is vegetarian), two grown sons (the older in a navy hoodie with a backpack, the younger in a yellow rain jacket), travelling in Norway with a few suitcases. IMPORTANT: leave the top 45% of the image as a quiet, low-detail zone (ceiling, sky, windows) for text, and keep the bottom-right corner uncluttered. No text, letters, readable signs, page numbers, speaker icons, logos or QR codes anywhere in the picture: a sign or menu that appears is left blank or drawn as unreadable squiggles. The site draws the words that are needed on top.
 
-## Page 01: The check-in queue
+## Page 01: Arrivals
 
-Scene: A long airport check-in hall. Dad pats his pockets, the two brothers stand frozen in the queue, and Mum waits calmly at the desk with her passport out. Use the shared style and cast above.
+Scene: The arrivals hall of an airport. Dad and the two brothers stand lost among suitcases, while Mum looks up and points confidently at a hanging sign. The sign is left blank in the picture. Use the shared style and cast above.
 
-## Page 02: The gate
+The sign is drawn blank. The site writes “Utgang” over it at x 600, y 860 of the 1200x1500 page (`sign` in `StoryProvider.ts`): if the sign sits elsewhere in the finished art, change those numbers.
 
-Scene: A busy departures board and corridor. Dad spins his boarding pass around, the brothers peer at the unreadable board, and Mum strides ahead pointing at a sign. Use the shared style and cast above.
+## Page 02: The train
+
+Scene: A busy station platform with a ticket machine. Dad jabs at its screen, the brothers look on helplessly, and Mum counts four heads and a pile of bags. Use the shared style and cast above.
 
 ## Page 03: The café
 
-Scene: An airport café counter with a glass case of cinnamon buns and a price board. Dad squints at the buns, the brothers shrug at the prices, Mum steps forward to the barista. Use the shared style and cast above.
+Scene: A café in the town centre. The menu board is a blur of squiggles nobody can read. Dad squints, the brothers slump, and Mum smiles calmly up at the waiter. Use the shared style and cast above.
 
-## Page 04: The train
+## Page 04: Lost
 
-Scene: A station platform with a ticket machine full of Norwegian words. Dad jabs at the screen, the brothers look at their phones, Mum holds up four fingers. Use the shared style and cast above.
+Scene: A steep, cobbled Oslo street, grey and crooked. Dad turns a map upside down, the brothers peer at it, and Mum stops a friendly passer-by. Use the shared style and cast above.
 
-## Page 05: The bakery
+## Page 05: The hotel
 
-Scene: A warm bakery with a steaming coffee machine and trays of pastries. Dad mimes drinking from a cup, the brothers gaze at the cakes, Mum leans calmly on the counter. Use the shared style and cast above.
+Scene: A grand hotel reception. The clerk is mid-sentence, talking fast. Mum nods firmly as if she understands everything, while Dad and the brothers stand behind her, completely lost. Use the shared style and cast above.
 
-## Page 06: Lost
+## Page 06: Rain
 
-Scene: A cobbled Oslo street where every direction looks the same. Dad and the brothers point opposite ways at a crumpled map while Mum stops a friendly passer-by. Use the shared style and cast above.
+Scene: A street at dusk as heavy rain starts. Dad and the brothers are caught in it, hoods blown back, while Mum is already pointing at a small lit shop with its door open. Use the shared style and cast above.
 
-## Page 07: Rain
+## Page 07: Dinner
 
-Scene: Heavy rain on a city street. Dad’s hood has blown off and the brothers are soaked, while Mum stands in the doorway of a small shop, dry and smiling. Use the shared style and cast above.
+Scene: A cosy restaurant table. Dad, pale and worried, studies a menu he cannot read, the brothers look on, and Mum waves the waiter over with a brisk smile. Use the shared style and cast above.
 
-## Page 08: Dinner
+## Page 08: Goodnight
 
-Scene: A cosy dinner table in a Norwegian home, candles lit and dishes steaming. The host beams, Dad and the brothers nod happily, Mum stands with a raised glass. Use the shared style and cast above.
+Scene: A hotel room at night with four single beds and a low lamp. Dad, the brothers and Mum are tucked in, sleepy. Mum has a hand on the lamp switch and is saying goodnight to her own family. Use the shared style and cast above.

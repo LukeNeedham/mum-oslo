@@ -11,6 +11,8 @@ export interface StoryPage {
   english: string
   /** A rough guide to saying the phrase, for the page that plays the audio. */
   pronunciation: string
+  /** A word the picture leaves blank on purpose (a sign): it is drawn over the art as text, so it is always spelled right. */
+  sign?: { text: string; x: number; y: number; size: number }
   artUrl: string
   audioUrl: string
 }

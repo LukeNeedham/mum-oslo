@@ -2,98 +2,86 @@ import type { StoryPage } from '@/domain/model/StoryPage'
 
 type PageText = Pick<
   StoryPage,
-  'title' | 'scene' | 'lines' | 'norwegian' | 'english' | 'pronunciation'
+  'title' | 'scene' | 'lines' | 'norwegian' | 'english' | 'pronunciation' | 'sign'
 >
 
-// Rhymes run AABB: lines 1 and 2 rhyme, then line 3 leads into the Norwegian phrase and rhymes with its ending sound,
-// which doubles as a hint for saying it. Spelling stays correct before the rhyme does.
+// Rhymes run AABB: lines 1 and 2 rhyme, then line 3 leads into the Norwegian phrase and rhymes with its last word, which
+// doubles as a hint for saying it. Every page ends on a different Norwegian word, never one used before (a test checks).
 const texts: PageText[] = [
   {
-    title: 'The check-in queue',
+    title: 'Arrivals',
     scene:
-      'A long airport check-in hall. Dad pats his pockets, the two brothers stand frozen in the queue, and Mum waits calmly at the desk with her passport out.',
+      'The arrivals hall of an airport. Dad and the two brothers stand lost among suitcases, while Mum looks up and points confidently at a hanging sign. The sign is left blank in the picture.',
+    sign: { text: 'Utgang', x: 600, y: 860, size: 96 },
     lines: [
-      'The airport’s loud, the check-in line is long,',
-      'Dad’s lost the passports, and it all feels wrong,',
-      'But Mum just smiles, she knows exactly what to do:',
+      'We’re through the gate, into the arrivals hall,',
+      'But not a single sign makes sense at all,',
+      'Then Mum looks up, points high, and out it rang:',
     ],
-    norwegian: '«God morgen! Vi skal til Oslo.»',
-    english: "(Good morning! We're going to Oslo.)",
-    pronunciation: 'goo MOR-en! vee skahl til OSS-loo',
-  },
-  {
-    title: 'The gate',
-    scene:
-      'A busy departures board and corridor. Dad spins his boarding pass around, the brothers peer at the unreadable board, and Mum strides ahead pointing at a sign.',
-    lines: [
-      'The board says gates in letters none can read,',
-      'Dad frowns and mutters, “This is not what I need,”',
-      'Then Mum finds airport staff and speaks to them:',
-    ],
-    norwegian: '«Unnskyld, hvor er gate fem?»',
-    english: '(Excuse me, where is gate five?)',
-    pronunciation: 'OON-shild, voor air GAH-teh FEM',
-  },
-  {
-    title: 'The café',
-    scene:
-      'An airport café counter with a glass case of cinnamon buns and a price board. Dad squints at the buns, the brothers shrug at the prices, Mum steps forward to the barista.',
-    lines: [
-      'Dad inspects a cinnamon bun, unsure what we should get,',
-      'The boys just shrug at prices they have never seen as yet,',
-      'But Mum steps boldly forward like she’s native to the set:',
-    ],
-    norwegian: '«Hvor mye koster dette?»',
-    english: '(How much does this cost?)',
-    pronunciation: 'voor MEE-eh KOS-ter DET-eh',
+    norwegian: '«Se! Utgang!»',
+    english: '(Look! Exit!)',
+    pronunciation: 'SEH! OOT-gang',
   },
   {
     title: 'The train',
     scene:
-      'A station platform with a ticket machine full of Norwegian words. Dad jabs at the screen, the brothers look at their phones, Mum holds up four fingers.',
+      'A busy station platform with a ticket machine. Dad jabs at its screen, the brothers look on helplessly, and Mum counts four heads and a pile of bags.',
     lines: [
-      'The ticket machine blinks in a language unknown,',
-      'Dad jabs at the screen, and it answers with a groan,',
-      'Mum counts us up and keeps us all on track:',
+      'The platform’s packed, the train is nearly here,',
+      'Dad jabs the ticket screen, and nothing’s clear,',
+      'Mum counts four heads and every bulging pack:',
     ],
     norwegian: '«Fire billetter til sentrum, takk.»',
     english: '(Four tickets to the city centre, please.)',
     pronunciation: 'FEE-reh bil-YET-er til SEN-trum, tahk',
   },
   {
-    title: 'The bakery',
+    title: 'The café',
     scene:
-      'A warm bakery with a steaming coffee machine and trays of pastries. Dad mimes drinking from a cup, the brothers gaze at the cakes, Mum leans calmly on the counter.',
+      'A café in the town centre. The menu board is a blur of squiggles nobody can read. Dad squints, the brothers slump, and Mum smiles calmly up at the waiter.',
     lines: [
-      'The bakery smells of butter, sugar, steam,',
-      'The boys just stare at cakes as in a dream,',
-      'Dad mimes a cup, gets a blank stare right back:',
+      'The café menu’s long, and none of us can read,',
+      'We’re hungry, we’re tired, and coffee’s what we need,',
+      'So Mum smiles at the waiter, calm and still:',
     ],
-    norwegian: '«Kan jeg få en kaffe, takk?»',
-    english: '(May I have a coffee, please?)',
-    pronunciation: 'kahn yai FOH en KAH-feh, tahk',
+    norwegian: '«Fire kaffe, vær så snill.»',
+    english: '(Four coffees, please.)',
+    pronunciation: 'FEE-reh KAH-feh, vair saw SNILL',
   },
   {
     title: 'Lost',
     scene:
-      'A cobbled Oslo street where every direction looks the same. Dad and the brothers point opposite ways at a crumpled map while Mum stops a friendly passer-by.',
+      'A steep, cobbled Oslo street, grey and crooked. Dad turns a map upside down, the brothers peer at it, and Mum stops a friendly passer-by.',
     lines: [
-      'The streets all look the same, the map’s a mess,',
-      'Dad says it’s left, the boys say right, we guess,',
-      'So Mum asks someone friendly, who knows it well:',
+      'The streets are crooked, cobbled, steep and grey,',
+      'Dad’s map has led us wrong the whole long way,',
+      'So Mum stops someone kind and starts to say:',
     ],
-    norwegian: '«Unnskyld, hvor er hotellet?»',
-    english: '(Excuse me, where is the hotel?)',
-    pronunciation: 'OON-shild, voor air hoh-TEL-eh',
+    norwegian: '«Unnskyld, kan du hjelpe meg?»',
+    english: '(Excuse me, can you help me?)',
+    pronunciation: 'OON-shil, kahn doo YEL-peh MAI',
+  },
+  {
+    title: 'The hotel',
+    scene:
+      'A grand hotel reception. The clerk is mid-sentence, talking fast. Mum nods firmly as if she understands everything, while Dad and the brothers stand behind her, completely lost.',
+    lines: [
+      'The clerk talks fast; the words go flying by,',
+      'Mum nods and nods and doesn’t bat an eye,',
+      'She’s followed every word, from root to stem:',
+    ],
+    norwegian: '«Snakker du engelsk? Det er for dem.»',
+    english: '(Do you speak English? It’s for them.)',
+    pronunciation: 'SNAH-ker doo ENG-elsk? deh air for DEM',
   },
   {
     title: 'Rain',
     scene:
-      'Heavy rain on a city street. Dad’s hood has blown off and the brothers are soaked, while Mum stands in the doorway of a small shop, dry and smiling.',
+      'A street at dusk as heavy rain starts. Dad and the brothers are caught in it, hoods blown back, while Mum is already pointing at a small lit shop with its door open.',
     lines: [
-      'The sky turns grey and rain begins to pour,',
-      'It soaks poor Dad and then it pours some more,',
-      'The boys are soaked, and Mum says, “Leave it to me,”',
+      'We’re walking out to dinner, nice and dry,',
+      'When big grey clouds roll slowly through the sky,',
+      'The rain pours down on us, but Mum, with glee:',
     ],
     norwegian: '«Har du en paraply?»',
     english: '(Do you have an umbrella?)',
@@ -102,15 +90,28 @@ const texts: PageText[] = [
   {
     title: 'Dinner',
     scene:
-      'A cosy dinner table in a Norwegian home, candles lit and dishes steaming. The host beams, Dad and the brothers nod happily, Mum stands with a raised glass.',
+      'A cosy restaurant table. Dad, pale and worried, studies a menu he cannot read, the brothers look on, and Mum waves the waiter over with a brisk smile.',
     lines: [
-      'The table’s full of dishes, warm and bright,',
-      'The candles flicker in the evening light,',
-      'Dad says “Delicious!” and the host says “Pardon?”',
+      'Dad studies the menu, worried through and through,',
+      'Which dish has meat in? He hasn’t got a clue,',
+      'So Mum calls the waiter over, quick and brisk:',
     ],
-    norwegian: '«Tusen takk for maten!»',
-    english: '(A thousand thanks for the meal!)',
-    pronunciation: 'TOO-sen tahk for MAH-ten',
+    norwegian: '«Har dere noe vegetarisk?»',
+    english: '(Do you have anything vegetarian?)',
+    pronunciation: 'har DEH-reh NOO-eh veh-geh-TAH-risk',
+  },
+  {
+    title: 'Goodnight',
+    scene:
+      'A hotel room at night with four single beds and a low lamp. Dad, the brothers and Mum are tucked in, sleepy. Mum has a hand on the lamp switch and is saying goodnight to her own family.',
+    lines: [
+      'Four beds, four pillows, and the lights are low,',
+      'We’re keen for tomorrow, but we’re nodding slow,',
+      'There’s no one Norwegian here, but Mum won’t stop a jot:',
+    ],
+    norwegian: '«God natt, sov godt!»',
+    english: '(Goodnight, sleep well!)',
+    pronunciation: 'goo NAHT, sov GOT',
   },
 ]
 

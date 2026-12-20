@@ -36,13 +36,13 @@ function renderContent(showEnglish: boolean, onToggleEnglish = () => {}) {
 
 test('lists the phrases with their English', () => {
   renderContent(true)
-  expect(screen.getByText('«Hvor mye koster dette?»')).toBeDefined()
-  expect(screen.getByText('(How much does this cost?)')).toBeDefined()
+  expect(screen.getByText('«Fire kaffe, vær så snill.»')).toBeDefined()
+  expect(screen.getByText('(Four coffees, please.)')).toBeDefined()
 })
 
 test('hides the English when told to', () => {
   renderContent(false)
-  expect(screen.queryByText('(How much does this cost?)')).toBeNull()
+  expect(screen.queryByText('(Four coffees, please.)')).toBeNull()
   expect(screen.getByText('Show English')).toBeDefined()
 })
 

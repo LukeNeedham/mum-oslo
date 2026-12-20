@@ -12,10 +12,22 @@ test('every page has three lines, a phrase and numbered files', () => {
   })
 })
 
-test('the café page is the reference beat', () => {
-  const page = StoryProvider.getPage(3)
-  expect(page?.norwegian).toBe('«Hvor mye koster dette?»')
-  expect(page?.english).toBe('(How much does this cost?)')
+test('every page ends on a different Norwegian word', () => {
+  const lastWords = StoryProvider.pages.map((page) => {
+    const words = page.norwegian
+      .replace(/[«»?!.,]/g, '')
+      .trim()
+      .split(/\s+/)
+    return words[words.length - 1].toLowerCase()
+  })
+  expect(new Set(lastWords).size).toBe(lastWords.length)
+})
+
+test('the pages follow the planned story', () => {
+  expect(StoryProvider.getPage(1)?.norwegian).toBe('«Se! Utgang!»')
+  expect(StoryProvider.getPage(1)?.sign?.text).toBe('Utgang')
+  expect(StoryProvider.getPage(5)?.norwegian).toBe('«Snakker du engelsk? Det er for dem.»')
+  expect(StoryProvider.getPage(8)?.norwegian).toBe('«God natt, sov godt!»')
 })
 
 test('a QR code is a square of modules', () => {

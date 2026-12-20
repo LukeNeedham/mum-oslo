@@ -28,9 +28,9 @@ function renderContent(onPlay = () => {}) {
 
 test('shows the narration and the phrase inside the picture', () => {
   renderContent()
-  expect(screen.getByText('«Hvor mye koster dette?»')).toBeDefined()
-  expect(screen.getByText('(How much does this cost?)')).toBeDefined()
-  expect(screen.getByText(/Dad inspects a cinnamon bun/)).toBeDefined()
+  expect(screen.getByText('«Fire kaffe, vær så snill.»')).toBeDefined()
+  expect(screen.getByText('(Four coffees, please.)')).toBeDefined()
+  expect(screen.getByText(/The café menu’s long/)).toBeDefined()
 })
 
 test('plays only when the speaker button is tapped', () => {
