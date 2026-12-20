@@ -6,7 +6,7 @@ One clip per page, saved as `public/audio/page-XX.mp3` (mono, 44.1 kHz, about 12
 | ---- | ----------- | ----------------------------------- | -------------------------------------- | ---------------------------------------- |
 | 1    | page-01.mp3 | Se! Utgang!                         | SEH! OOT-gang                          | Look! Exit!                              |
 | 2    | page-02.mp3 | Fire billetter til sentrum, takk.   | FEE-reh bil-YET-er til SEN-trum, tahk  | Four tickets to the city centre, please. |
-| 3    | page-03.mp3 | Fire kaffe, vær så snill.           | FEE-reh KAH-feh, vair saw SNILL        | Four coffees, please.                    |
+| 3    | page-03.mp3 | En kaffe med melk, vær så snill.    | en KAH-feh meh MELK, vair saw SNILL    | A coffee with milk, please.              |
 | 4    | page-04.mp3 | Unnskyld, kan du hjelpe meg?        | OON-shil, kahn doo YEL-peh MAI         | Excuse me, can you help me?              |
 | 5    | page-05.mp3 | Snakker du engelsk? Det er for dem. | SNAH-ker doo ENG-elsk? deh air for DEM | Do you speak English? It’s for them.     |
 | 6    | page-06.mp3 | Har du en paraply?                  | har doo en pah-rah-PLEE                | Do you have an umbrella?                 |

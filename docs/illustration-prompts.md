@@ -18,7 +18,7 @@ Scene: A busy station platform with a ticket machine. Dad jabs at its screen, th
 
 ## Page 03: The café
 
-Scene: A café in the town centre. The menu board is a blur of squiggles nobody can read. Dad squints, the brothers slump, and Mum smiles calmly up at the waiter. Use the shared style and cast above.
+Scene: A café in the town centre. The menu board is a blur of squiggles nobody can read. Dad and the brothers stare at it, stuck, while Mum calmly orders at the counter, a single coffee with milk just for herself. Use the shared style and cast above.
 
 ## Page 04: Lost
 

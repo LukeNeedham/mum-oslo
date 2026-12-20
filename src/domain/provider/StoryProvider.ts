@@ -38,15 +38,15 @@ const texts: PageText[] = [
   {
     title: 'The café',
     scene:
-      'A café in the town centre. The menu board is a blur of squiggles nobody can read. Dad squints, the brothers slump, and Mum smiles calmly up at the waiter.',
+      'A café in the town centre. The menu board is a blur of squiggles nobody can read. Dad and the brothers stare at it, stuck, while Mum calmly orders at the counter, a single coffee with milk just for herself.',
     lines: [
       'The café menu’s long, and none of us can read,',
-      'We’re hungry, we’re tired, and coffee’s what we need,',
-      'So Mum smiles at the waiter, calm and still:',
+      'We stare in silence, hungry, tired, in need,',
+      'But Mum just orders hers, with effortless skill:',
     ],
-    norwegian: '«Fire kaffe, vær så snill.»',
-    english: '(Four coffees, please.)',
-    pronunciation: 'FEE-reh KAH-feh, vair saw SNILL',
+    norwegian: '«En kaffe med melk, vær så snill.»',
+    english: '(A coffee with milk, please.)',
+    pronunciation: 'en KAH-feh meh MELK, vair saw SNILL',
   },
   {
     title: 'Lost',

@@ -28,8 +28,8 @@ function renderContent(onPlay = () => {}) {
 
 test('shows the narration and the phrase inside the picture', () => {
   renderContent()
-  expect(screen.getByText('«Fire kaffe, vær så snill.»')).toBeDefined()
-  expect(screen.getByText('(Four coffees, please.)')).toBeDefined()
+  expect(screen.getByText(/En kaffe med/)).toBeDefined()
+  expect(screen.getByText('(A coffee with milk, please.)')).toBeDefined()
   expect(screen.getByText(/The café menu’s long/)).toBeDefined()
 })
 
