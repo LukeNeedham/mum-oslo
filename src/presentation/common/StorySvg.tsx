@@ -1,6 +1,5 @@
 import type { StoryPage } from '@/domain/model/StoryPage'
-import { layoutBlocks } from '@/presentation/common/wrapText'
-import { storyLayout } from '@/presentation/common/storyLayout'
+import { layoutPage, storyLayout } from '@/presentation/common/storyLayout'
 
 interface Props {
   page: StoryPage
@@ -16,28 +15,11 @@ const font = { fontFamily: "Georgia, 'Times New Roman', serif" }
 
 /** One page as inline SVG: the picture edge to edge, a blurred quiet band, then the text. No hooks, no state. */
 export function StorySvg({ page, mode, qr }: Props) {
-  const { width, height, band, textX } = storyLayout
+  const { width, height, band } = storyLayout
   const bandId = `band-${mode}-${page.id}`
   const blurId = `blur-${mode}-${page.id}`
 
-  // Every block is wrapped, so the type can stay large on a phone; the band is as tall as the text needs
-  const { rows, bottom } = layoutBlocks(
-    [
-      ...page.lines.map((text, index) => ({
-        text,
-        maxChars: 50,
-        size: 45,
-        gapBefore: index === 0 ? 0 : 10,
-      })),
-      { text: page.norwegian, maxChars: 27, size: 62, gapBefore: 36 },
-      { text: page.english, maxChars: 38, size: 40, gapBefore: 14 },
-    ],
-    band.y + 78,
-  )
-  const narration = rows.slice(0, page.lines.length).flat()
-  const norwegian = rows[page.lines.length]
-  const english = rows[page.lines.length + 1]
-  const bandHeight = bottom - band.y - 18
+  const { narration, norwegian, english, bandHeight, icon } = layoutPage(page, mode === 'web')
 
   return (
     <svg
@@ -83,24 +65,27 @@ export function StorySvg({ page, mode, qr }: Props) {
         />
       </g>
       <g textAnchor="middle" fill={ink}>
-        {narration.map(({ row, y, size }) => (
-          <text key={`n${y}`} x={textX} y={y} style={{ ...font, fontSize: size }}>
+        {narration.map(({ row, y, size, x }) => (
+          <text key={`n${y}`} x={x} y={y} style={{ ...font, fontSize: size }}>
             {row}
           </text>
         ))}
-        {norwegian.map(({ row, y, size }) => (
+        {norwegian.map(({ row, y, size, x, anchor, textLength }) => (
           <text
             key={`h${y}`}
-            x={textX}
+            x={x}
             y={y}
+            textAnchor={anchor}
+            textLength={textLength}
+            lengthAdjust={textLength ? 'spacing' : undefined}
             style={{ ...font, fontSize: size, fontWeight: 700, fontStyle: 'italic' }}
             fill={accent}
           >
             {row}
           </text>
         ))}
-        {english.map(({ row, y, size }) => (
-          <text key={`e${y}`} x={textX} y={y} style={{ ...font, fontSize: size }}>
+        {english.map(({ row, y, size, x }) => (
+          <text key={`e${y}`} x={x} y={y} style={{ ...font, fontSize: size }}>
             {row}
           </text>
         ))}
@@ -124,16 +109,16 @@ export function StorySvg({ page, mode, qr }: Props) {
           {page.sign.text}
         </text>
       ) : null}
-      {mode === 'web' ? <SpeakerIcon /> : qr ? <QrCode modules={qr} /> : null}
+      {icon ? <SpeakerIcon {...icon} /> : qr ? <QrCode modules={qr} /> : null}
     </svg>
   )
 }
 
-function SpeakerIcon() {
-  const { cx, cy, radius } = storyLayout.corner
+function SpeakerIcon({ cx, cy, radius }: { cx: number; cy: number; radius: number }) {
+  // Drawn for a radius of 66 and scaled to the radius it has
   return (
-    <g transform={`translate(${cx} ${cy})`} aria-hidden="true">
-      <circle r={radius} fill={accent} stroke="#fff8ea" strokeWidth="6" />
+    <g transform={`translate(${cx} ${cy}) scale(${radius / 66})`} aria-hidden="true">
+      <circle r={66} fill={accent} stroke="#fff8ea" strokeWidth="6" />
       <path d="M-30 -14 h14 l24 -20 v68 l-24 -20 h-14 z" fill="#fff8ea" />
       <path
         d="M24 -20 a28 28 0 0 1 0 40 M36 -34 a46 46 0 0 1 0 68"
