@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Providers } from '@/app/providers'
 
 export const metadata: Metadata = {
-  title: 'mum-oslo',
+  title: 'Confident Mum',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

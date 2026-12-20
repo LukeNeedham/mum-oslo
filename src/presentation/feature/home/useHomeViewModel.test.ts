@@ -2,11 +2,12 @@ import { act, renderHook } from '@testing-library/react'
 import { expect, test } from 'vitest'
 import { useHomeViewModel } from '@/presentation/feature/home/useHomeViewModel'
 
-test('counts the clicks', () => {
+test('toggles the English', () => {
   const { result } = renderHook(() => useHomeViewModel())
-  expect(result.current.uiState.clickCount).toBe(0)
+  expect(result.current.uiState.showEnglish).toBe(true)
+  expect(result.current.uiState.entries).toHaveLength(8)
 
-  act(() => result.current.onButtonClick())
+  act(() => result.current.onToggleEnglish())
 
-  expect(result.current.uiState.clickCount).toBe(1)
+  expect(result.current.uiState.showEnglish).toBe(false)
 })

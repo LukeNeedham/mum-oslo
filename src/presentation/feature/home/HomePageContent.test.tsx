@@ -1,31 +1,54 @@
 import { ChakraProvider } from '@chakra-ui/react'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
+import { StoryProvider } from '@/domain/provider/StoryProvider'
 import { HomePageContent } from '@/presentation/feature/home/HomePageContent'
 import { system } from '@/presentation/theme/system'
 
 afterEach(cleanup)
 
-function renderContent(clickCount: number, onButtonClick = () => {}) {
+const entries = StoryProvider.pages.map((page) => ({
+  number: page.number,
+  title: page.title,
+  norwegian: page.norwegian,
+  english: page.english,
+  url: `/page/${page.number}`,
+}))
+
+function renderContent(showEnglish: boolean, onToggleEnglish = () => {}) {
   render(
     <ChakraProvider value={system}>
-      <HomePageContent uiState={{ title: 'Title', clickCount }} onButtonClick={onButtonClick} />
+      <HomePageContent
+        uiState={{
+          title: 'Title',
+          subtitle: 'Sub',
+          coverUrl: '',
+          startUrl: '/page/1',
+          printUrl: '/print',
+          entries,
+          showEnglish,
+        }}
+        onToggleEnglish={onToggleEnglish}
+      />
     </ChakraProvider>,
   )
 }
 
-test('shows the state it is given', () => {
-  renderContent(3)
-
-  expect(screen.getByText('Title')).toBeDefined()
-  expect(screen.getByRole('button').textContent).toBe('Clicked 3 times')
+test('lists the phrases with their English', () => {
+  renderContent(true)
+  expect(screen.getByText('«Hvor mye koster dette?»')).toBeDefined()
+  expect(screen.getByText('(How much does this cost?)')).toBeDefined()
 })
 
-test('reports the click as an event', () => {
-  const onButtonClick = vi.fn()
-  renderContent(0, onButtonClick)
+test('hides the English when told to', () => {
+  renderContent(false)
+  expect(screen.queryByText('(How much does this cost?)')).toBeNull()
+  expect(screen.getByText('Show English')).toBeDefined()
+})
 
-  fireEvent.click(screen.getByRole('button'))
-
-  expect(onButtonClick).toHaveBeenCalledTimes(1)
+test('reports the toggle as an event', () => {
+  const onToggleEnglish = vi.fn()
+  renderContent(true, onToggleEnglish)
+  fireEvent.click(screen.getByText('Hide English'))
+  expect(onToggleEnglish).toHaveBeenCalledTimes(1)
 })
