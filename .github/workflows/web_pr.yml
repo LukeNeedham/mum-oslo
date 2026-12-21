@@ -1,4 +1,4 @@
-# Copied from LukeNeedham/ci-workflows (callers/next-js/web_pr.yml). Do not edit it here: change it there.
+# Copied from LukeNeedham/ci-workflows (callers/web-toy/web_pr.yml). Do not edit it here: change it there.
 name: On Pull Request
 
 on:
@@ -13,5 +13,5 @@ permissions:
 
 jobs:
   web:
-    uses: LukeNeedham/ci-workflows/.github/workflows/web_pr.yml@main
+    uses: LukeNeedham/ci-workflows/.github/workflows/web_toy_pr.yml@main
     secrets: inherit
